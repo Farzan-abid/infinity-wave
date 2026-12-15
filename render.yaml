@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: shifacare-clinic
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 60 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CLINIC_TODAY
+        value: "2026-12-15"
+      - key: DB_PATH
+        value: /var/data/clinic.db   # needs a persistent disk mounted at /var/data (or use Railway volume)
