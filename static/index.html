@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShifaCare Family Clinic · Booking Assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">✚</span><div><b>ShifaCare Family Clinic</b><small>Islamabad</small></div></div>
+  <div class="right">
+    <span id="clinicDate" class="date-pill"></span>
+    <span id="who" class="who"></span>
+    <button id="logoutBtn" class="btn ghost hidden">Log out</button>
+  </div>
+</header>
+
+<main id="loginView" class="login hidden">
+  <form id="loginForm" class="panel login-card" autocomplete="on">
+    <h1>Welcome</h1>
+    <p class="muted">Log in to chat with the booking assistant.</p>
+    <label>Email<input id="email" type="email" required autocomplete="username" placeholder="you@shifacare.example"></label>
+    <label>Password<input id="password" type="password" required autocomplete="current-password" placeholder="Password"></label>
+    <div id="loginErr" class="err hidden"></div>
+    <button class="btn primary" type="submit">Log in</button>
+    <details class="demo"><summary>Demo accounts</summary>
+      <p>Password for all: <code>Demo123!</code></p>
+      <div class="quick">
+        <button type="button" data-e="bilal@shifacare.example">Bilal (patient)</button>
+        <button type="button" data-e="usama@shifacare.example">Usama (patient)</button>
+        <button type="button" data-e="rabia@shifacare.example">Rabia (patient)</button>
+        <button type="button" data-e="hira@shifacare.example">Hira (patient)</button>
+        <button type="button" data-e="reception@shifacare.example">Reception</button>
+      </div>
+    </details>
+  </form>
+</main>
+
+<main id="patientView" class="patient hidden">
+  <section class="panel chat">
+    <div class="panel-h"><b>Booking assistant</b><small>I'll always ask you to confirm before changing anything</small></div>
+    <div id="log" class="log" aria-live="polite"></div>
+    <div id="chips" class="chips"></div>
+    <form id="chatForm" class="composer">
+      <input id="msg" autocomplete="off" maxlength="500" placeholder="e.g. Book me with the dentist on Wednesday at 4">
+      <button class="btn primary" id="sendBtn" type="submit">Send</button>
+    </form>
+  </section>
+  <aside class="panel appts">
+    <div class="panel-h"><b>My appointments</b></div>
+    <div id="myAppts"></div>
+  </aside>
+</main>
+
+<main id="adminView" class="admin hidden">
+  <section class="panel">
+    <div class="panel-h wrap">
+      <b id="adminTitle">All appointments</b>
+      <div class="filters">
+        <select id="fDoctor"><option value="">All doctors</option></select>
+        <input id="fDate" type="date" title="Filter by date">
+        <select id="fStatus"><option value="">Any status</option><option>BOOKED</option><option>CANCELLED</option></select>
+        <button id="fClear" class="btn ghost" type="button">Clear</button>
+        <button id="resetBtn" class="btn danger hidden" type="button">Reset demo data</button>
+      </div>
+    </div>
+    <div class="tablewrap"><table id="adminTable">
+      <thead><tr><th>#</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Change history</th></tr></thead>
+      <tbody></tbody></table></div>
+    <div id="adminEmpty" class="muted pad hidden">No appointments match.</div>
+  </section>
+  <section class="panel">
+    <div class="panel-h"><b>Recent changes</b></div>
+    <ul id="recent" class="recent"></ul>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
