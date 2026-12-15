@@ -1,0 +1,62 @@
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#ccfbf1;--ink:#12302e;--mut:#5b7370;--bg:#f3f8f7;--card:#fff;--line:#dbe7e5;--warn:#b45309;--bad:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 18px;background:var(--teal);color:#fff}
+.brand{display:flex;gap:10px;align-items:center}.brand small{display:block;opacity:.8;font-size:12px}
+.logo{width:34px;height:34px;border-radius:9px;background:#fff;color:var(--teal);display:grid;place-items:center;font-weight:700}
+.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.date-pill{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 12px;font-weight:600;font-size:13px}
+.who{font-size:13px;opacity:.95}
+.btn{border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--teal);color:#fff}.btn.primary:hover{background:var(--teal-d)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:inherit}.top .btn.ghost{border-color:rgba(255,255,255,.5);color:#fff;padding:5px 12px}
+.btn.danger{background:#fee2e2;color:var(--bad);border:1px solid #fecaca}
+.btn:disabled{opacity:.55;cursor:default}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel-h{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.panel-h.wrap{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.panel-h small,.muted{color:var(--mut);font-size:13px}.pad{padding:16px}
+main{max-width:1180px;margin:18px auto;padding:0 14px}
+.login{max-width:430px}.login-card{padding:26px;display:flex;flex-direction:column;gap:12px}
+.login-card h1{margin:0}label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--teal-l);border-color:var(--teal)}
+.err{background:#fee2e2;color:var(--bad);padding:8px 12px;border-radius:8px;font-size:13px}
+.demo{font-size:13px;color:var(--mut)}.demo code{background:var(--teal-l);padding:1px 6px;border-radius:5px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}.quick button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;cursor:pointer;font:inherit;font-size:12.5px}
+.patient{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 110px);min-height:470px}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fafdfc}
+.msg{max-width:84%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.msg.user{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:4px}
+.msg.assistant{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.success{border-color:#86efac;background:#f0fdf4}.msg.error{border-color:#fecaca;background:#fef2f2}
+.msg.emergency{border:2px solid var(--bad);background:#fef2f2;font-weight:600}
+.card{margin-top:10px;border:1px solid var(--teal);background:#f0fdfa;border-radius:12px;padding:12px;white-space:normal}
+.card h4{margin:0 0 6px}.card .row{display:flex;gap:8px;font-size:14px}.card .row span:first-child{width:50px;color:var(--mut)}
+.card .row.old span:last-child{text-decoration:line-through;color:var(--mut)}
+.card .actions{display:flex;gap:8px;margin-top:10px}
+.card .done{margin-top:8px;font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 0}
+.chip{border:1px solid var(--teal);color:var(--teal-d);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}.chip:hover{background:var(--teal-l)}
+.composer{display:flex;gap:8px;padding:12px 14px}.composer input{flex:1}
+.progress{align-self:flex-start;display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:13.5px;padding:6px 4px}
+.progress .step{display:flex;gap:8px;align-items:center}.progress .done::before{content:"✓";color:var(--ok)}
+.spin{width:12px;height:12px;border:2px solid var(--teal-l);border-top-color:var(--teal);border-radius:50%;animation:s .8s linear infinite;display:inline-block}
+@keyframes s{to{transform:rotate(360deg)}}
+.appt{padding:12px 16px;border-bottom:1px solid var(--line)}.appt:last-child{border:0}
+.appt b{display:block}.appt .sub{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--teal-l);color:var(--teal-d);margin-top:4px}
+.tag.cancelled{background:#fee2e2;color:var(--bad)}
+.appt .btns{margin-top:8px;display:flex;gap:6px}.appt .btns button{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 9px;cursor:pointer}
+.appt.flash{animation:fl 1.6s}@keyframes fl{from{background:#bbf7d0}to{background:transparent}}
+.admin{display:flex;flex-direction:column;gap:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filters select,.filters input{padding:7px 10px}.filters .btn{padding:7px 12px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f7fbfa;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+td .h{font-size:12.5px;color:var(--mut)}tr.cancelled td{opacity:.6}
+.recent{margin:0;padding:8px 16px 14px 34px;color:var(--ink)}.recent li{padding:3px 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;z-index:9}
+@media(max-width:860px){.patient{grid-template-columns:1fr}.chat{height:70vh}.appts{order:-1}.msg{max-width:94%}}
